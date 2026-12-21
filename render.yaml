@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: eaglercraft-26-relay
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: RELAY_PUBLIC
+        value: "1"
+      - key: RELAY_ALLOW_PRIVATE
+        value: "0"
+      - key: RELAY_MAX_LAN_PEERS
+        value: "8"
