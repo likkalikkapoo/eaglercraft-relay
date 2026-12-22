@@ -12,6 +12,7 @@ function rejectUpgrade(socket,status,message){const body=message+"\n";socket.end
 async function assertPublicDestination(host,allowPrivate){if(allowPrivate)return;if(isPrivateTarget(host))throw new Error("private destinations are disabled");const addresses=await dns.lookup(host,{all:true,verbatim:true});if(!addresses.length||addresses.some(({address})=>isPrivateTarget(address)))throw new Error("target resolves to a private destination");}
 export function createRelayServer(options={}){
 const secret=options.secret??process.env.RELAY_SECRET,publicAccess=options.publicAccess??process.env.RELAY_PUBLIC==="1",allowPrivate=options.allowPrivate??process.env.RELAY_ALLOW_PRIVATE==="1";
+const traceConnections=process.env.RELAY_TRACE==="1";
 const allowedOrigins=String(options.allowedOrigins??process.env.RELAY_ALLOWED_ORIGINS??"").split(",").map(x=>x.trim()).filter(Boolean);
 const maxBytesPerMinute=Number(options.maxBytesPerMinute??process.env.RELAY_MAX_BYTES_PER_MINUTE??67108864),maxLanBytesPerMinute=Number(options.maxLanBytesPerMinute??process.env.RELAY_MAX_LAN_BYTES_PER_MINUTE??536870912),maxLifetimeMs=Number(options.maxLifetimeMs??process.env.RELAY_MAX_LIFETIME_MS??21600000),maxLanPeers=Number(options.maxLanPeers??process.env.RELAY_MAX_LAN_PEERS??8);
 const clientHtml=options.clientHtml??process.env.RELAY_CLIENT_HTML??"";
